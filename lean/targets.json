@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095851-BCC6-BalaMachine3626ExactHaltingTime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, start Wolfram’s two-state, two-symbol Turing machine 3626 on the binary representation of $n$. Bala conjectured that the machine halts for every such input and that its exact number $a(n)$ of transitions through the halting move is given by\n\n$$\na(n)=\\sum_{d\\mid n}m(d)^2\\varphi(d),\n\\qquad\nm(d)=\\sum_{e\\mid d}(-1)^{e+1}\\mu(e).\n$$\n\nHere $\\mu$ is the Möbius function, $\\varphi$ is Euler’s totient function, and both sums are over positive divisors. The sums are evaluated in $\\mathbb{Z}$.",
+          "title": "Bala’s conjecture on the exact halting time of Wolfram machine 3626",
+          "value": "The formula identifies the exact running time of a machine that computes the identity function with a divisor sum built from the Möbius and Euler totient functions."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，以 $n$ 的二进制表示作为 Wolfram 3626 号双状态双符号图灵机的输入。Bala 猜想每次运行都会停机，且计入停机那一步的精确步数 $a(n)$ 满足\n\n$$\na(n)=\\sum_{d\\mid n}m(d)^2\\varphi(d),\n\\qquad\nm(d)=\\sum_{e\\mid d}(-1)^{e+1}\\mu(e).\n$$\n\n其中 $\\mu$ 是莫比乌斯函数，$\\varphi$ 是欧拉函数。两个求和均遍历正因数，并在 $\\mathbb{Z}$ 中计算。",
+          "title": "Bala 关于 Wolfram 3626 号图灵机精确停机时间的猜想",
+          "value": "这一公式用由莫比乌斯函数和欧拉函数构成的因数和，刻画了一台计算恒等函数的图灵机的精确运行步数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "A393210, rev. 18, COMMENTS, second paragraph beginning “Conjecture: a(n) = Sum_{d | n} m(d)^2 * phi(d)”, signed Peter Bala and dated 11 September 2026. The sequence title and OFFSET 1,2 specify the halting-time sequence and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in A393210 on 11 September 2026. TrureTuring’s cited Lean theorem establishes it for every positive input by exhibiting an actual first-boundary-crossing trace and identifying its length with Bala’s divisor sum.",
+        "revision": "f3be168e7c2bf21ecc53164ded8db37fcdd7f084",
+        "sha256": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67"
+      },
+      "state": "preparing",
+      "target_digest": "e44ab9b5f7af0b4a157be2459647726429ebe62d751b45000385fe6dbf9bc3de"
+    }
+  }
 }
