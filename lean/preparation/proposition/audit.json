@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS OFFSET 1,2 starts at input 1, whose tape starts with a single one. Input zero is outside the positive domain.",
+      "clause": "positive-binary-input",
+      "conclusion": "The run starts in the configuration constructed by initial n for each eligible input.",
+      "definitions": "Nat.bits lists the input bits in least-significant-first order. The initial state is A and the right list is empty.",
+      "dependencies": "Lean naturals and Nat.bits supply the binary input. The initial configuration is constructed independently of the arithmetic equality.",
+      "hypotheses": "Positivity is the sole input hypothesis. The natural-number representation accommodates arbitrary finite binary lengths.",
+      "nonvacuity": "There are positive inputs, starting at 1, and the total initialization function is defined throughout that domain.",
+      "quantifiers": "The target universally quantifies over natural numbers and requires 0 < n before supplying a trace.",
+      "scope_and_credit": "Bala proposed the equality in A393210. The machine and binary initialization use the recorded Wolfram convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty left list supplies a blank zero. An empty right list places the scan on the rightmost cell.",
+      "clause": "tape-and-initial-head",
+      "conclusion": "The two lists and implicit blank cells represent the left-infinite tape and fixed right boundary at each step.",
+      "definitions": "The left list starts at the scanned cell and missing entries read zero. The right list covers precisely the cells between the scan and the boundary.",
+      "dependencies": "The configuration uses Boolean lists. The step clauses realize the implicit zeros and update both lists.",
+      "hypotheses": "The initial configuration uses state A. Its empty right list places the scan on the least significant bit at the right edge.",
+      "nonvacuity": "A one-bit input still supplies the scanned cell when the right list is empty, and implicit blank cells remain available to the left.",
+      "quantifiers": "The fixed right boundary and the uniform configuration representation apply to every eligible input.",
+      "scope_and_credit": "The problem archive records these machine conventions. The pinned upstream configuration uses the same tape orientation and head position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-left cases read zero and take the corresponding left move. A right move with an empty right list crosses the boundary.",
+      "clause": "machine-3626-transition-table",
+      "conclusion": "The four displayed rules match the branches of step. Right moves use exitRight to cross the boundary or return the updated state B configuration.",
+      "definitions": "A0 and B0 move left, entering A and writing zero and one respectively. A1 and B1 move right, entering B and writing one and zero respectively.",
+      "dependencies": "The archive locates the Wolfram Institute decoder. The fixed upstream step and exitRight give the same case definitions as the target.",
+      "hypotheses": "Each transition uses the fixed state, written bit and direction from the one-sided rule table for machine 3626.",
+      "nonvacuity": "Positive inputs may start on either a zero or a one. The defined step applies to every configuration arising from such inputs.",
+      "quantifiers": "The step function covers both states, both possible scanned bits and the representation of a scanned implicit blank.",
+      "scope_and_credit": "The four transition rules specify Wolfram’s machine 3626. Bala proposed the arithmetic description of its running time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-length trace ends in some configuration. An immediate crossing can end the trace after exactly one transition.",
+      "clause": "first-boundary-crossing",
+      "conclusion": "A trace ending in none reaches the first boundary crossing and counts that move. The deterministic step fixes the halting length.",
+      "definitions": "Each cons adds one successful transition and crossing records one transition for a step yielding none.",
+      "dependencies": "Trace relies on the independently defined step. Its exitRight helper yields none when a right move leaves the tape.",
+      "hypotheses": "A single operation combines reading, writing, changing state and moving. Running off the fixed right edge is the halting event.",
+      "nonvacuity": "The initial A1 at input 1 crosses immediately, matching the first published sequence value 1.",
+      "quantifiers": "For each eligible input, t is a natural length of a trace ending in none from the designated starting configuration.",
+      "scope_and_credit": "The one-sided machine semantics give the count that Bala denotes by a(n) in OEIS A393210.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 the unique divisor is 1, giving a positive sign and μ(1) = 1. Zero lies outside the divisor indices.",
+      "clause": "signed-moebius-inner-sum",
+      "conclusion": "The parenthesized inner sum evaluates m(d), including the sign exponent e + 1 and the factor μ(e).",
+      "definitions": "ArithmeticFunction.moebius e is μ(e). The integer base −1 is raised to e + 1 and multiplied by μ(e) before summing.",
+      "dependencies": "Mathlib provides the positive-divisor finset, integer powers with natural exponents, and the Möbius function.",
+      "hypotheses": "The outer divisor d is positive because n is positive. Each exponent uses a natural divisor e, and the signed summands are integers.",
+      "nonvacuity": "Every outer divisor d has the inner divisor 1, including for the first input n = 1.",
+      "quantifiers": "For each outer divisor d, the inner index e ranges over positive divisors of d. The source definition of m uses its own dummy index.",
+      "scope_and_credit": "Bala identifies m with A069517 in the source. The problem archive records the relation in A069517 revision 31 as the same question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the unique summand uses m(1) = 1 and φ(1) = 1, giving the first sequence value.",
+      "clause": "totient-outer-sum",
+      "conclusion": "The integer cast of the actual transition count equals the sum of m(d) squared times φ(d) over d dividing n.",
+      "definitions": "The whole inner sum is squared. Nat.totient d gives φ(d) and is cast to ℤ before multiplication.",
+      "dependencies": "Mathlib supplies Nat.divisors, Nat.totient and the integer operations. The source points to A000010 for φ.",
+      "hypotheses": "The two sums use positive divisors. The natural trace length and natural totient are cast for the integer equality.",
+      "nonvacuity": "Every positive input has divisor 1. The integer sum is defined and is compared with the length of an actual run.",
+      "quantifiers": "For each positive input n, the outer index d runs over n.divisors and the inner sum is evaluated at each such d.",
+      "scope_and_credit": "Peter Bala states the equality in A393210. A296306 appears in that comment as a comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain starts at input 1 and the crossing contributes one step. The quantifier covers all positive inputs, including those outside the example table.",
+      "clause": "universal-exact-halting-claim",
+      "conclusion": "The proposition asserts existence of a first-crossing trajectory with the exact count. This is the affirmative conjecture.",
+      "definitions": "Trace t (initial n) none gives an operational halting run. The very same t is cast to ℤ in the comparison.",
+      "dependencies": "The target uses Mathlib. The separate proof cites the pinned TrureTuring result with matching trace and equality.",
+      "hypotheses": "The input ranges over all positive naturals and trace length ranges over all naturals, with the fixed transitions throughout.",
+      "nonvacuity": "The positive-input hypothesis has concrete instances. The claimed witness requires actual halting in addition to the arithmetic value.",
+      "quantifiers": "For every n > 0 a single natural t witnesses both the terminating trace and the divisor-sum equality.",
+      "scope_and_credit": "The OEIS comment credits Peter Bala on 11 September 2026. The later TrureTuring formalization establishes the full positive-input claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed19ffe29aad61ea8dac8fb7b440d6b9ab2837e91eeb3a7a6f069d45caeda82f",
+  "repository": "lean4human/L4H-20261210-095851-BCC6-BalaMachine3626ExactHaltingTime",
+  "reviewer_operation": "site-review-fs5UfEU2Mt2gwKYEpgp8ouRaWxOrdQLikv8ZxLfzqd8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A393210 title and OFFSET 1,2 identify the halting-time sequence for positive binary inputs. Bala’s COMMENTS paragraph gives both divisor sums and their factors. The frozen manuscript and target use the recorded one-sided machine semantics, including its initialization, four transitions and first crossing counted as one step. The same t is used for the actual trace and the arithmetic equality. A069517 records the equivalent relation. The remaining references in A393210 introduce no additional conjecture.",
+  "source_digest": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67",
+  "target_id": "proposition"
+}
