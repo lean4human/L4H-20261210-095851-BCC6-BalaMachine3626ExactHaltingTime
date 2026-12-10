@@ -24,6 +24,30 @@
           "value": "这一公式用由莫比乌斯函数和欧拉函数构成的因数和，刻画了一台计算恒等函数的图灵机的精确运行步数。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial scan is over the least significant bit at the right edge in state A. Implicit left cells read zero and the first move off the right edge is counted.",
+        "correspondence": {
+          "conclusion": "Every eligible n has an actual first-crossing trace and its length, including the crossing step, equals the full divisor sum in ℤ.",
+          "correspondence": "The function m is evaluated at each outer divisor d and e is the inner dummy index. The sign exponent, square, totient factor and counted final transition are all preserved.",
+          "definitions": "The frozen manuscript defines the one-sided binary tape, the four transitions, the initial scan, the crossing convention and both arithmetic functions. Target.lean encodes these with Cfg, step, initial, Trace and Mathlib divisors.",
+          "hypotheses": "The only input condition is n ≥ 1, expressed as 0 < n over ℕ. The tape extends indefinitely to the left and the run length ranges through all natural numbers.",
+          "reviewer": "site-review-fs5UfEU2Mt2gwKYEpgp8ouRaWxOrdQLikv8ZxLfzqd8",
+          "scope": "This registration covers Bala’s conjecture for machine 3626. The archive records the equivalent relation in A069517 revision 31. The comparisons in A393210 supply context.",
+          "source_statement": "The title and OFFSET 1,2 of OEIS A393210 revision 18 identify the halting time of machine 3626. Bala’s second COMMENTS paragraph gives its conjectural divisor sum."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the operational execution locally. The separately prepared proof cites Machine3626.result at the fixed TrureTuring revision.",
+        "domains": "Input, trace length and divisor indices are natural numbers, with positive input and divisor indices. The signed sums and the comparison of the cast transition count lie in ℤ.",
+        "evidence": {
+          "audit_sha256": "b76bfb60f3823b1ce8788bee29c2e2672194e3e2abd1ac9f4a7b8b51c87ba2fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed19ffe29aad61ea8dac8fb7b440d6b9ab2837e91eeb3a7a6f069d45caeda82f"
+        },
+        "nonvacuity": "Positive inputs start at 1. A witness of the arithmetic equality also requires a trace ending in none from the specified starting configuration.",
+        "preparer": "site-publication-f3be168e7c2bf21ecc53164ded8db37fcdd7f084",
+        "reviewer": "site-review-fs5UfEU2Mt2gwKYEpgp8ouRaWxOrdQLikv8ZxLfzqd8",
+        "source_sha256": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67",
+        "target_digest": "e44ab9b5f7af0b4a157be2459647726429ebe62d751b45000385fe6dbf9bc3de"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "f3be168e7c2bf21ecc53164ded8db37fcdd7f084",
         "sha256": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e44ab9b5f7af0b4a157be2459647726429ebe62d751b45000385fe6dbf9bc3de"
     }
   }

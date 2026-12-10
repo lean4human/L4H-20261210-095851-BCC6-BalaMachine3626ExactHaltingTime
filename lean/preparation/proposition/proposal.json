@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, start Wolfram’s two-state, two-symbol Turing machine 3626 on the binary representation of $n$.",
+      "id": "positive-binary-input",
+      "lean_fragment": "def BalaA393210.initial (n : ℕ) : BalaA393210.Cfg := ⟨.A, n.bits, []⟩\n\n/-- Bala's exact halting-time formula in OEIS A393210. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tape has a fixed right edge and extends indefinitely to the left. The head starts in state $A$ at the rightmost cell, which holds the least significant bit of $n$. Cells farther left than the most significant bit initially hold $0$.",
+      "id": "tape-and-initial-head",
+      "lean_fragment": "/-- The left list begins at the scanned cell. Missing cells to the left are zero.\n    The right list contains exactly the cells between the head and the fixed boundary. -/\nstructure BalaA393210.Cfg where\n  state : BalaA393210.State\n  left : List Bool\n  right : List Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The transition rules are\n\n$$\nA0\\to A0L,\\qquad A1\\to B1R,\\qquad B0\\to A1L,\\qquad B1\\to B0R.\n$$\n\nIn each rule, the symbols on the right give the new state, the bit to write, and the move direction.",
+      "id": "machine-3626-transition-table",
+      "lean_fragment": "def BalaA393210.exitRight (writtenLeft right : List Bool) : Option BalaA393210.Cfg :=\n  match right with\n  | [] => none\n  | b :: rest => some ⟨.B, b :: writtenLeft, rest⟩\n\n/-- One simultaneous read, write, state change and move for machine 3626. -/\ndef BalaA393210.step : BalaA393210.Cfg → Option BalaA393210.Cfg\n  | ⟨.A, [], right⟩ => some ⟨.A, [], false :: right⟩\n  | ⟨.A, false :: left, right⟩ => some ⟨.A, left, false :: right⟩\n  | ⟨.A, true :: left, right⟩ => BalaA393210.exitRight (true :: left) right\n  | ⟨.B, [], right⟩ => some ⟨.A, [], true :: right⟩\n  | ⟨.B, false :: left, right⟩ => some ⟨.A, left, true :: right⟩\n  | ⟨.B, true :: left, right⟩ => BalaA393210.exitRight (false :: left) right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reading, writing, changing state and moving together count as one transition. The first move off the right edge halts the machine and is included in $a(n)$.",
+      "id": "first-boundary-crossing",
+      "lean_fragment": "inductive BalaA393210.Trace : ℕ → BalaA393210.Cfg → Option BalaA393210.Cfg → Prop\n  | zero (c : BalaA393210.Cfg) : BalaA393210.Trace 0 c (some c)\n  | cons {t : ℕ} {c d : BalaA393210.Cfg} {outcome : Option BalaA393210.Cfg}\n      (transition : BalaA393210.step c = some d) (rest : BalaA393210.Trace t d outcome) :\n      BalaA393210.Trace (t + 1) c outcome\n  | crossing {c : BalaA393210.Cfg} (transition : BalaA393210.step c = none) :\n      BalaA393210.Trace 1 c none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m(d)=\\sum_{e\\mid d}(-1)^{e+1}\\mu(e).\n$$\n\nHere $\\mu$ is the Möbius function, $\\varphi$ is Euler’s totient function, and both sums are over positive divisors. The sums are evaluated in $\\mathbb{Z}$.",
+      "id": "signed-moebius-inner-sum",
+      "lean_fragment": "(∑ e ∈ d.divisors, (-1 : ℤ) ^ (e + 1) * ArithmeticFunction.moebius e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\sum_{d\\mid n}m(d)^2\\varphi(d),",
+      "id": "totient-outer-sum",
+      "lean_fragment": "(t : ℤ) = ∑ d ∈ n.divisors,\n        (∑ e ∈ d.divisors, (-1 : ℤ) ^ (e + 1) * ArithmeticFunction.moebius e) ^ 2 *\n          (Nat.totient d : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, start Wolfram’s two-state, two-symbol Turing machine 3626 on the binary representation of $n$. Bala conjectured that the machine halts for every such input and that its exact number $a(n)$ of transitions through the halting move is given by\n\n$$\na(n)=\\sum_{d\\mid n}m(d)^2\\varphi(d),\n\\qquad\nm(d)=\\sum_{e\\mid d}(-1)^{e+1}\\mu(e).\n$$\n\nHere $\\mu$ is the Möbius function, $\\varphi$ is Euler’s totient function, and both sums are over positive divisors. The sums are evaluated in $\\mathbb{Z}$.",
+      "id": "universal-exact-halting-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ t : ℕ, BalaA393210.Trace t (BalaA393210.initial n) none ∧\n      (t : ℤ) = ∑ d ∈ n.divisors,\n        (∑ e ∈ d.divisors, (-1 : ℤ) ^ (e + 1) * ArithmeticFunction.moebius e) ^ 2 *\n          (Nat.totient d : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3be168e7c2bf21ecc53164ded8db37fcdd7f084",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the first right-edge crossing on every positive binary input and equates its transition count with the signed Möbius and totient divisor sum in ℤ.",
+      "credit": "Peter Bala proposed the equality in OEIS A393210 on 11 September 2026. Stephen Wolfram supplies the machine setting. TrureTuring provides the cited complete Lean result.",
+      "motivation": "Machine 3626 computes the identity function, yet its time depends strongly on the binary input. Bala proposed a divisor sum for the exact count.",
+      "statement": "For each positive integer $n$, start Wolfram’s two-state, two-symbol Turing machine 3626 on the binary representation of $n$. Bala conjectured that the machine halts for every such input and that its exact number $a(n)$ of transitions through the halting move is given by\n\n$$\na(n)=\\sum_{d\\mid n}m(d)^2\\varphi(d),\n\\qquad\nm(d)=\\sum_{e\\mid d}(-1)^{e+1}\\mu(e).\n$$\n\nHere $\\mu$ is the Möbius function, $\\varphi$ is Euler’s totient function, and both sums are over positive divisors. The sums are evaluated in $\\mathbb{Z}$.",
+      "title": "Bala’s conjecture on the exact halting time of Wolfram machine 3626"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数的二进制输入要求首次越过右边界的实际轨迹，并将计入最后一步的轨迹长度与整数中的莫比乌斯及欧拉函数因数和相等同。",
+      "credit": "Peter Bala 于 2026 年 9 月 11 日在 OEIS A393210 提出了猜想。图灵机模型来自 Wolfram 的工作。所引 TrureTuring 定理给出完整的 Lean 解答。",
+      "motivation": "Wolfram 3626 号图灵机计算恒等函数，其停机时间随二进制输入而变化。Bala 的因数和刻画了实际运行的精确步数。",
+      "statement": "对每个正整数 $n$，以 $n$ 的二进制表示作为 Wolfram 3626 号双状态双符号图灵机的输入。Bala 猜想每次运行都会停机，且计入停机那一步的精确步数 $a(n)$ 满足\n\n$$\na(n)=\\sum_{d\\mid n}m(d)^2\\varphi(d),\n\\qquad\nm(d)=\\sum_{e\\mid d}(-1)^{e+1}\\mu(e).\n$$\n\n其中 $\\mu$ 是莫比乌斯函数，$\\varphi$ 是欧拉函数。两个求和均遍历正因数，并在 $\\mathbb{Z}$ 中计算。",
+      "title": "Bala 关于 Wolfram 3626 号图灵机精确停机时间的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095851-BCC6-BalaMachine3626ExactHaltingTime",
+  "review_scope": {
+    "boundary_cases": "The initial scan is over the least significant bit at the right edge in state A. Implicit left cells read zero and the first move off the right edge is counted.",
+    "correspondence": {
+      "conclusion": "Every eligible n has an actual first-crossing trace and its length, including the crossing step, equals the full divisor sum in ℤ.",
+      "correspondence": "The function m is evaluated at each outer divisor d and e is the inner dummy index. The sign exponent, square, totient factor and counted final transition are all preserved.",
+      "definitions": "The frozen manuscript defines the one-sided binary tape, the four transitions, the initial scan, the crossing convention and both arithmetic functions. Target.lean encodes these with Cfg, step, initial, Trace and Mathlib divisors.",
+      "hypotheses": "The only input condition is n ≥ 1, expressed as 0 < n over ℕ. The tape extends indefinitely to the left and the run length ranges through all natural numbers.",
+      "reviewer": "site-review-fs5UfEU2Mt2gwKYEpgp8ouRaWxOrdQLikv8ZxLfzqd8",
+      "scope": "This registration covers Bala’s conjecture for machine 3626. The archive records the equivalent relation in A069517 revision 31. The comparisons in A393210 supply context.",
+      "source_statement": "The title and OFFSET 1,2 of OEIS A393210 revision 18 identify the halting time of machine 3626. Bala’s second COMMENTS paragraph gives its conjectural divisor sum."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the operational execution locally. The separately prepared proof cites Machine3626.result at the fixed TrureTuring revision.",
+    "domains": "Input, trace length and divisor indices are natural numbers, with positive input and divisor indices. The signed sums and the comparison of the cast transition count lie in ℤ.",
+    "nonvacuity": "Positive inputs start at 1. A witness of the arithmetic equality also requires a trace ending in none from the specified starting configuration.",
+    "preparer": "site-publication-f3be168e7c2bf21ecc53164ded8db37fcdd7f084",
+    "reviewer": "site-review-fs5UfEU2Mt2gwKYEpgp8ouRaWxOrdQLikv8ZxLfzqd8",
+    "source_sha256": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67",
+    "target_digest": "e44ab9b5f7af0b4a157be2459647726429ebe62d751b45000385fe6dbf9bc3de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A393210, rev. 18, COMMENTS, second paragraph beginning “Conjecture: a(n) = Sum_{d | n} m(d)^2 * phi(d)”, signed Peter Bala and dated 11 September 2026. The sequence title and OFFSET 1,2 specify the halting-time sequence and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in A393210 on 11 September 2026. TrureTuring’s cited Lean theorem establishes it for every positive input by exhibiting an actual first-boundary-crossing trace and identifying its length with Bala’s divisor sum.",
+    "revision": "f3be168e7c2bf21ecc53164ded8db37fcdd7f084",
+    "sha256": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67"
+  },
+  "source_digest": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67",
+  "sources": {
+    "README.md": {
+      "sha256": "443239f8c5392927b85f95a537f9623bf32f86c3f671eca2f2e92d508e442c67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ninductive BalaA393210.State\n  | A | B\n\n/-- The left list begins at the scanned cell. Missing cells to the left are zero.\n    The right list contains exactly the cells between the head and the fixed boundary. -/\nstructure BalaA393210.Cfg where\n  state : BalaA393210.State\n  left : List Bool\n  right : List Bool\n\n/-- Write the bit specified by the caller and move right in state B.\n    An empty right list means this move crosses the boundary. -/\ndef BalaA393210.exitRight (writtenLeft right : List Bool) : Option BalaA393210.Cfg :=\n  match right with\n  | [] => none\n  | b :: rest => some ⟨.B, b :: writtenLeft, rest⟩\n\n/-- One simultaneous read, write, state change and move for machine 3626. -/\ndef BalaA393210.step : BalaA393210.Cfg → Option BalaA393210.Cfg\n  | ⟨.A, [], right⟩ => some ⟨.A, [], false :: right⟩\n  | ⟨.A, false :: left, right⟩ => some ⟨.A, left, false :: right⟩\n  | ⟨.A, true :: left, right⟩ => BalaA393210.exitRight (true :: left) right\n  | ⟨.B, [], right⟩ => some ⟨.A, [], true :: right⟩\n  | ⟨.B, false :: left, right⟩ => some ⟨.A, left, true :: right⟩\n  | ⟨.B, true :: left, right⟩ => BalaA393210.exitRight (false :: left) right\n\n/-- A trace ending in none reaches the first boundary crossing.\n    The crossing transition contributes one step. -/\ninductive BalaA393210.Trace : ℕ → BalaA393210.Cfg → Option BalaA393210.Cfg → Prop\n  | zero (c : BalaA393210.Cfg) : BalaA393210.Trace 0 c (some c)\n  | cons {t : ℕ} {c d : BalaA393210.Cfg} {outcome : Option BalaA393210.Cfg}\n      (transition : BalaA393210.step c = some d) (rest : BalaA393210.Trace t d outcome) :\n      BalaA393210.Trace (t + 1) c outcome\n  | crossing {c : BalaA393210.Cfg} (transition : BalaA393210.step c = none) :\n      BalaA393210.Trace 1 c none\n\n/-- Start on the least significant bit in state A at the right edge. -/\ndef BalaA393210.initial (n : ℕ) : BalaA393210.Cfg := ⟨.A, n.bits, []⟩\n\n/-- Bala's exact halting-time formula in OEIS A393210. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ t : ℕ, BalaA393210.Trace t (BalaA393210.initial n) none ∧\n      (t : ℤ) = ∑ d ∈ n.divisors,\n        (∑ e ∈ d.divisors, (-1 : ℤ) ^ (e + 1) * ArithmeticFunction.moebius e) ^ 2 *\n          (Nat.totient d : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "e44ab9b5f7af0b4a157be2459647726429ebe62d751b45000385fe6dbf9bc3de"
+  },
+  "target_id": "proposition"
+}
